@@ -1,7 +1,7 @@
 // script.js
 
 // ВАШ URL ВЕБ-ПРИЛОЖЕНИЯ Google Apps Script
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxw2yjh1tFLh7lEFCVzMRD8qQ_0ivfJwDXPfsXU9_a5qUXLvEMg3ygE3MuXwp4rDiB-YA/exec';
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwxp0Wi-ndHVPMGx0Sd6KKJcsOH5Wnx1g-jFFmIYGpi841RUHaoRn8YfUUO9KXWbHVylQ/exec';
 
 // Вопросы для викторины (10 штук)
 // Вы можете заменить их на свои

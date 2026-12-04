@@ -4,32 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Викторина по Dota 2</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <div class="container">
-        <!-- Экран приветствия -->
         <div id="start-screen">
             <h1>Викторина по Dota 2</h1>
             <p>Проверь свои знания! 10 вопросов с одним правильным ответом.</p>
             <button id="start-btn">Начать викторину</button>
         </div>
 
-        <!-- Экран с вопросами -->
         <div id="quiz-screen" class="hidden">
             <div class="progress">Вопрос <span id="question-number">1</span> из <span id="total-questions">10</span></div>
             <h2 id="question-text"></h2>
-            <div id="options-container" class="options-container">
-                <!-- Сюда будут динамически добавляться варианты ответов -->
-            </div>
+            <div id="options-container" class="options-container"></div>
             <button id="next-btn" class="hidden">Далее</button>
         </div>
 
-        <!-- Экран с результатами -->
         <div id="result-screen" class="hidden">
             <h1>Ваш результат</h1>
             <p class="score-display">Вы ответили правильно на <span id="score">0</span> из <span id="max-score">10</span> вопросов!</p>
-            
+
             <div class="save-result">
                 <h3>Хотите сохранить результат?</h3>
                 <input type="text" id="player-name" placeholder="Введите ваше имя" maxlength="30">
@@ -47,17 +42,15 @@
                             <th>Результат</th>
                         </tr>
                     </thead>
-                    <tbody id="leaderboard-body">
-                        <!-- Сюда будут загружаться результаты -->
-                    </tbody>
+                    <tbody id="leaderboard-body"></tbody>
                 </table>
                 <button id="refresh-leaderboard-btn" class="btn-secondary">Обновить таблицу</button>
             </div>
-            
+
             <button id="restart-btn">Пройти заново</button>
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script src="js/script.js"></script>
 </body>
 </html>

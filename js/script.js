@@ -1,6 +1,6 @@
 // URL веб-приложения Google Apps Script (Deploy → Web app → Anyone).
 // Сейчас эта ссылка отвечает 404 — опубликуй скрипт заново и вставь новый /exec.
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwxp0Wi-ndHVPMGx0Sd6KKJcsOH5Wnx1g-jFFmIYGpi841RUHaoRn8YfUUO9KXWbHVylQ/exec";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxT-q19HrJKDeAKpH1VNvrNlJNP4U-3p6Pt8IEXOMboGhyryERc77x7jYPPIYOxGu21Jw/exec";
 
 const questions = [
     {

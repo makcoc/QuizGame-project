@@ -1,33 +1,63 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Makcoc_QuizGame</title>
-  <link rel="stylesheet" href="./css/style.css">
-  <link rel=”icon” sizes="180x180" href=”/images/logo.png” type=”image/png”>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Викторина по Dota 2</title>
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-  <div id="header_png">
-    <header>
-      <a href="index.html"> <img src="./images/logo.png" width="120" height="120"> </a>
-    </header>
-  </div>
-<div id="quiz_window" class="center-div">
-  <div id="head_main" class="header_main">Выберите викторину</div> 
-    <div id="categories"  class="categories" type="button">
-      <button id ="dota2" class="main_btns">Dota2</button>
-      <button id ="anime" class="main_btns">Anime</button>
-      <button id ="math" class="main_btns">Math</button>
-      <button id ="english" class="main_btns">English</button>
+    <div class="container">
+        <!-- Экран приветствия -->
+        <div id="start-screen">
+            <h1>Викторина по Dota 2</h1>
+            <p>Проверь свои знания! 10 вопросов с одним правильным ответом.</p>
+            <button id="start-btn">Начать викторину</button>
+        </div>
+
+        <!-- Экран с вопросами -->
+        <div id="quiz-screen" class="hidden">
+            <div class="progress">Вопрос <span id="question-number">1</span> из <span id="total-questions">10</span></div>
+            <h2 id="question-text"></h2>
+            <div id="options-container" class="options-container">
+                <!-- Сюда будут динамически добавляться варианты ответов -->
+            </div>
+            <button id="next-btn" class="hidden">Далее</button>
+        </div>
+
+        <!-- Экран с результатами -->
+        <div id="result-screen" class="hidden">
+            <h1>Ваш результат</h1>
+            <p class="score-display">Вы ответили правильно на <span id="score">0</span> из <span id="max-score">10</span> вопросов!</p>
+            
+            <div class="save-result">
+                <h3>Хотите сохранить результат?</h3>
+                <input type="text" id="player-name" placeholder="Введите ваше имя" maxlength="30">
+                <button id="save-score-btn">Сохранить</button>
+                <p id="save-message" class="hidden"></p>
+            </div>
+
+            <div class="leaderboard">
+                <h2>Таблица лидеров</h2>
+                <table id="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>Место</th>
+                            <th>Имя</th>
+                            <th>Результат</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body">
+                        <!-- Сюда будут загружаться результаты -->
+                    </tbody>
+                </table>
+                <button id="refresh-leaderboard-btn" class="btn-secondary">Обновить таблицу</button>
+            </div>
+            
+            <button id="restart-btn">Пройти заново</button>
+        </div>
     </div>
 
-<div id="results">
-  
-</div>
-</div>
-  <script src="./js/index.js"></script>
-
+    <script src="script.js"></script>
 </body>
 </html>

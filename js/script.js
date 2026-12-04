@@ -1,101 +1,93 @@
-// script.js
+// URL веб-приложения Google Apps Script (Deploy → Web app → Anyone).
+// Сейчас эта ссылка отвечает 404 — опубликуй скрипт заново и вставь новый /exec.
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwxp0Wi-ndHVPMGx0Sd6KKJcsOH5Wnx1g-jFFmIYGpi841RUHaoRn8YfUUO9KXWbHVylQ/exec";
 
-// ВАШ URL ВЕБ-ПРИЛОЖЕНИЯ Google Apps Script
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwxp0Wi-ndHVPMGx0Sd6KKJcsOH5Wnx1g-jFFmIYGpi841RUHaoRn8YfUUO9KXWbHVylQ/exec';
-
-// Вопросы для викторины (10 штук)
-// Вы можете заменить их на свои
 const questions = [
     {
         question: "Какая команда выиграла первый The International (TI1)?",
         options: ["Natus Vincere", "EHOME", "Invictus Gaming", "Team Liquid"],
-        correctAnswer: 1 // EHOME (индекс 1)
+        correctAnswer: 0
     },
     {
-        question: "Какой предмет дает невосприимчивость к магии?",
+        question: "Какой предмет даёт невосприимчивость к большинству эффектов?",
         options: ["Blade Mail", "Black King Bar", "Linken's Sphere", "Lotus Orb"],
-        correctAnswer: 1 // Black King Bar
+        correctAnswer: 1
     },
     {
-        question: "Кто является автором героя Invoker?",
+        question: "Кто создал героя Invoker?",
         options: ["IceFrog", "Eul", "Guinsoo", "Pendragon"],
-        correctAnswer: 1 // Eul
+        correctAnswer: 1
     },
     {
-        question: "Сколько стоит Aghanim's Scepter в текущей версии Dota 2?",
+        question: "Сколько золота стоит Aghanim's Scepter?",
         options: ["4200", "4000", "3800", "3500"],
-        correctAnswer: 0 // 4200
+        correctAnswer: 0
     },
     {
-        question: "Какой герой имеет способность 'Culling Blade'?",
+        question: "У какого героя есть способность Culling Blade?",
         options: ["Axe", "Bloodseeker", "Legion Commander", "Wraith King"],
-        correctAnswer: 0 // Axe
+        correctAnswer: 0
     },
     {
-        question: "Какая руна дает золото всей команде?",
-        options: ["Bounty Rune", "Power Rune", "Wisdom Rune", "Shield Rune"],
-        correctAnswer: 0 // Bounty Rune
+        question: "Какая руна даёт золото всей команде?",
+        options: ["Bounty", "Power", "Wisdom", "Water"],
+        correctAnswer: 0
     },
     {
-        question: "Какой герой может украсть способность врага?",
+        question: "Кто может украсть способность врага?",
         options: ["Rubick", "Morphling", "Faceless Void", "Phantom Lancer"],
-        correctAnswer: 0 // Rubick
+        correctAnswer: 0
     },
     {
-        question: "Что делает предмет 'Sentry Ward'?",
-        options: ["Дает обзор", "Видит невидимых врагов", "Блокирует магию", "Наносит урон"],
-        correctAnswer: 1 // Видит невидимых врагов
+        question: "Что делает Sentry Ward?",
+        options: ["Даёт обзор команде", "Показывает невидимых врагов", "Блокирует магию", "Наносит урон по области"],
+        correctAnswer: 1
     },
     {
         question: "Кто победил на The International 2021 (TI10)?",
         options: ["Team Spirit", "PSG.LGD", "OG", "Team Secret"],
-        correctAnswer: 0 // Team Spirit
+        correctAnswer: 0
     },
     {
-        question: "Какой атрибут дает силу (Strength) и увеличивает максимальное здоровье?",
+        question: "Какой атрибут увеличивает максимальное здоровье?",
         options: ["Agility", "Intelligence", "Strength", "Universal"],
-        correctAnswer: 2 // Strength
+        correctAnswer: 2
     }
 ];
 
-// --- Переменные состояния ---
 let currentQuestionIndex = 0;
 let score = 0;
-let totalQuestions = questions.length;
+const totalQuestions = questions.length;
 
-// --- DOM Элементы ---
-const startScreen = document.getElementById('start-screen');
-const quizScreen = document.getElementById('quiz-screen');
-const resultScreen = document.getElementById('result-screen');
-const startBtn = document.getElementById('start-btn');
-const nextBtn = document.getElementById('next-btn');
-const questionText = document.getElementById('question-text');
-const optionsContainer = document.getElementById('options-container');
-const questionNumberSpan = document.getElementById('question-number');
-const totalQuestionsSpan = document.getElementById('total-questions');
-const scoreSpan = document.getElementById('score');
-const maxScoreSpan = document.getElementById('max-score');
-const playerNameInput = document.getElementById('player-name');
-const saveScoreBtn = document.getElementById('save-score-btn');
-const saveMessage = document.getElementById('save-message');
-const leaderboardBody = document.getElementById('leaderboard-body');
-const refreshLeaderboardBtn = document.getElementById('refresh-leaderboard-btn');
-const restartBtn = document.getElementById('restart-btn');
+const startScreen = document.getElementById("start-screen");
+const quizScreen = document.getElementById("quiz-screen");
+const resultScreen = document.getElementById("result-screen");
+const startBtn = document.getElementById("start-btn");
+const nextBtn = document.getElementById("next-btn");
+const questionText = document.getElementById("question-text");
+const optionsContainer = document.getElementById("options-container");
+const questionNumberSpan = document.getElementById("question-number");
+const totalQuestionsSpan = document.getElementById("total-questions");
+const scoreSpan = document.getElementById("score");
+const maxScoreSpan = document.getElementById("max-score");
+const playerNameInput = document.getElementById("player-name");
+const saveScoreBtn = document.getElementById("save-score-btn");
+const saveMessage = document.getElementById("save-message");
+const leaderboardBody = document.getElementById("leaderboard-body");
+const refreshLeaderboardBtn = document.getElementById("refresh-leaderboard-btn");
+const restartBtn = document.getElementById("restart-btn");
 
-// --- Инициализация ---
 totalQuestionsSpan.textContent = totalQuestions;
 maxScoreSpan.textContent = totalQuestions;
-startBtn.addEventListener('click', startQuiz);
-nextBtn.addEventListener('click', loadNextQuestion);
-saveScoreBtn.addEventListener('click', saveScore);
-refreshLeaderboardBtn.addEventListener('click', loadLeaderboard);
-restartBtn.addEventListener('click', () => location.reload());
-
-// --- Логика викторины ---
+startBtn.addEventListener("click", startQuiz);
+nextBtn.addEventListener("click", loadNextQuestion);
+saveScoreBtn.addEventListener("click", saveScore);
+refreshLeaderboardBtn.addEventListener("click", loadLeaderboard);
+restartBtn.addEventListener("click", () => location.reload());
 
 function startQuiz() {
-    startScreen.classList.add('hidden');
-    quizScreen.classList.remove('hidden');
+    startScreen.classList.add("hidden");
+    quizScreen.classList.remove("hidden");
     currentQuestionIndex = 0;
     score = 0;
     loadQuestion();
@@ -105,37 +97,36 @@ function loadQuestion() {
     const currentQuestion = questions[currentQuestionIndex];
     questionNumberSpan.textContent = currentQuestionIndex + 1;
     questionText.textContent = currentQuestion.question;
-    optionsContainer.innerHTML = '';
+    optionsContainer.replaceChildren();
 
     currentQuestion.options.forEach((option, index) => {
-        const button = document.createElement('button');
+        const button = document.createElement("button");
         button.textContent = option;
-        button.classList.add('option-btn');
-        button.addEventListener('click', () => selectAnswer(index, button));
+        button.classList.add("option-btn");
+        button.addEventListener("click", () => selectAnswer(index, button));
         optionsContainer.appendChild(button);
     });
 
-    nextBtn.classList.add('hidden');
+    nextBtn.classList.add("hidden");
+    nextBtn.textContent = currentQuestionIndex + 1 === totalQuestions ? "К результату" : "Далее";
 }
 
 function selectAnswer(selectedIndex, selectedButton) {
     const currentQuestion = questions[currentQuestionIndex];
-    const allButtons = optionsContainer.querySelectorAll('.option-btn');
+    const allButtons = optionsContainer.querySelectorAll(".option-btn");
+    allButtons.forEach((btn) => {
+        btn.disabled = true;
+    });
 
-    // Отключаем все кнопки после выбора
-    allButtons.forEach(btn => btn.disabled = true);
-
-    // Подсветка правильного и неправильного ответов
     if (selectedIndex === currentQuestion.correctAnswer) {
-        selectedButton.classList.add('correct');
+        selectedButton.classList.add("correct");
         score++;
     } else {
-        selectedButton.classList.add('incorrect');
-        // Подсветить правильный ответ
-        allButtons[currentQuestion.correctAnswer].classList.add('correct');
+        selectedButton.classList.add("incorrect");
+        allButtons[currentQuestion.correctAnswer].classList.add("correct");
     }
 
-    nextBtn.classList.remove('hidden');
+    nextBtn.classList.remove("hidden");
 }
 
 function loadNextQuestion() {
@@ -148,113 +139,115 @@ function loadNextQuestion() {
 }
 
 function showResults() {
-    quizScreen.classList.add('hidden');
-    resultScreen.classList.remove('hidden');
+    quizScreen.classList.add("hidden");
+    resultScreen.classList.remove("hidden");
     scoreSpan.textContent = score;
-    loadLeaderboard(); // Загружаем таблицу при показе результатов
+    loadLeaderboard();
 }
-
-// --- Отправка и загрузка результатов ---
 
 async function saveScore() {
     const playerName = playerNameInput.value.trim();
     if (!playerName) {
-        showMessage('Пожалуйста, введите имя.', 'error');
+        showMessage("Пожалуйста, введите имя.", "error");
         return;
     }
 
     saveScoreBtn.disabled = true;
-    showMessage('Сохранение...', 'info');
-
-    const data = {
-        name: playerName,
-        score: score,
-        total: totalQuestions
-    };
+    showMessage("Отправляю в таблицу…", "info");
 
     try {
-        // Отправляем POST-запрос
-        const response = await fetch(GOOGLE_SCRIPT_URL, {
-            method: 'POST',
-            // mode: 'cors', // Это не обязательно, но можно указать явно
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(data)
+        await fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+                name: playerName,
+                score: score,
+                total: totalQuestions
+            })
         });
-
-        if (!response.ok) {
-            throw new Error(`Ошибка сервера: ${response.status}`);
-        }
-
-        const result = await response.json();
-
-        if (result.status === 'success') {
-            showMessage('Результат успешно сохранен!', 'success');
-            playerNameInput.value = ''; // Очищаем поле
-            saveScoreBtn.disabled = true; // Блокируем кнопку, чтобы не сохранили дважды
-            await loadLeaderboard(); // Обновляем таблицу
+        await new Promise((resolve) => setTimeout(resolve, 1500));
+        await loadLeaderboard();
+        const found = [...leaderboardBody.querySelectorAll("td")].some((cell) => cell.textContent === playerName);
+        if (found) {
+            showMessage("Результат записан.", "success");
+            playerNameInput.value = "";
         } else {
-            throw new Error(result.message || 'Неизвестная ошибка');
+            showMessage("Имя не появилось в таблице. Опубликуй Apps Script заново и обнови ссылку в js/script.js.", "error");
+            saveScoreBtn.disabled = false;
         }
-
     } catch (error) {
-        console.error('Ошибка сохранения:', error);
-        showMessage('Не удалось сохранить результат. Попробуйте еще раз.', 'error');
+        console.error(error);
+        showMessage("Не удалось отправить результат.", "error");
         saveScoreBtn.disabled = false;
     }
 }
 
-async function loadLeaderboard() {
-    // Показываем индикатор загрузки в таблице
+function loadLeaderboard() {
     leaderboardBody.innerHTML = '<tr><td colspan="3">Загрузка...</td></tr>';
-    
-    try {
-        // Используем GET-запрос для получения данных
-        const response = await fetch(GOOGLE_SCRIPT_URL);
-        if (!response.ok) {
-            throw new Error(`Ошибка сервера: ${response.status}`);
-        }
-        
-        const data = await response.json();
-        
-        // Проверяем, что пришел массив
-        if (!Array.isArray(data)) {
-            // Если пришел объект (например, сообщение об ошибке), не отображаем его как таблицу
-            console.warn('Полученные данные не являются массивом:', data);
-            leaderboardBody.innerHTML = '<tr><td colspan="3">Нет данных для отображения.</td></tr>';
-            return;
-        }
+    return new Promise((resolve) => {
+        const callback = "lb_" + Date.now();
+        const script = document.createElement("script");
+        const timer = setTimeout(() => {
+            finish("Не удалось загрузить результаты. Проверь ссылку Apps Script.");
+        }, 8000);
 
-        // Сортируем по убыванию счета
-        data.sort((a, b) => b.score - a.score);
-
-        // Очищаем таблицу и заполняем данными
-        leaderboardBody.innerHTML = '';
-        if (data.length === 0) {
-            leaderboardBody.innerHTML = '<tr><td colspan="3">Пока нет результатов.</td></tr>';
-            return;
+        function finish(errorText) {
+            clearTimeout(timer);
+            delete window[callback];
+            script.remove();
+            if (errorText) {
+                leaderboardBody.innerHTML = "";
+                const row = document.createElement("tr");
+                const cell = document.createElement("td");
+                cell.colSpan = 3;
+                cell.textContent = errorText;
+                row.appendChild(cell);
+                leaderboardBody.appendChild(row);
+            }
+            resolve();
         }
 
-        data.forEach((entry, index) => {
-            const row = document.createElement('tr');
-            // Ожидаем, что бэкенд возвращает объекты с полями name, score, total
-            row.innerHTML = `
-                <td>${index + 1}</td>
-                <td>${entry.name || 'Аноним'}</td>
-                <td>${entry.score || 0} / ${entry.total || totalQuestions}</td>
-            `;
-            leaderboardBody.appendChild(row);
-        });
+        window[callback] = (data) => {
+            clearTimeout(timer);
+            delete window[callback];
+            script.remove();
+            renderBoard(data);
+            resolve();
+        };
+        script.onerror = () => finish("Не удалось загрузить результаты.");
+        const join = GOOGLE_SCRIPT_URL.includes("?") ? "&" : "?";
+        script.src = GOOGLE_SCRIPT_URL + join + "callback=" + callback;
+        document.body.appendChild(script);
+    });
+}
 
-    } catch (error) {
-        console.error('Ошибка загрузки таблицы лидеров:', error);
-        leaderboardBody.innerHTML = '<tr><td colspan="3">Не удалось загрузить результаты.</td></tr>';
+function renderBoard(data) {
+    leaderboardBody.replaceChildren();
+    if (!Array.isArray(data) || data.length === 0) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = 3;
+        cell.textContent = "Пока нет результатов.";
+        row.appendChild(cell);
+        leaderboardBody.appendChild(row);
+        return;
     }
+
+    data.sort((a, b) => (b.score || 0) - (a.score || 0));
+    data.forEach((entry, index) => {
+        const row = document.createElement("tr");
+        [index + 1, entry.name || "Аноним", (entry.score || 0) + " / " + (entry.total || totalQuestions)].forEach((value) => {
+            const cell = document.createElement("td");
+            cell.textContent = String(value);
+            row.appendChild(cell);
+        });
+        leaderboardBody.appendChild(row);
+    });
 }
 
 function showMessage(msg, type) {
     saveMessage.textContent = msg;
-    saveMessage.className = type; // 'success', 'error', или 'info'
-    saveMessage.classList.remove('hidden');
+    saveMessage.className = type;
+    saveMessage.classList.remove("hidden");
 }
